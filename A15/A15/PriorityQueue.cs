@@ -21,7 +21,7 @@ public class PriorityQueue<T> where T : IComparable<T> {
       SiftUp ();
    }
 
-   // Dequeue: Rempoves the element from the list and Sorted.
+   // Dequeue: Removes the element from the list and Sorted.
    public T Dequeue () {
       if (IsEmpty) throw new InvalidOperationException ("Queue is empty");
       T value = mList[0];
@@ -36,7 +36,7 @@ public class PriorityQueue<T> where T : IComparable<T> {
    public bool IsEmpty => mList.Count == 0;
    #endregion
 
-   #region Implementations ------------------------------------------
+   #region Implementation -------------------------------------------
    // SiftDown method will compare parent to child starts at the root and ends at the leaves.
    void SiftDown () {
       int parent = 0, n = mList.Count;

@@ -23,7 +23,7 @@ public class PriorityQueueTests {
       Assert.IsTrue (pq.IsEmpty);
    }
 
-   // Test the Queue that dequeues first elemet
+   // Test the Queue that dequeues first element
    [TestMethod]
    public void TestEnqueueTypeInt () {
       var pq = new PriorityQueue<int> ();
@@ -54,9 +54,9 @@ public class PriorityQueueTests {
    public void TestEnqueueTypeString () {
       var pq = new PriorityQueue<string> ();
       pq.Enqueue ("Apple");
-      pq.Enqueue ("Avocato");
+      pq.Enqueue ("Avocado");
       Assert.AreEqual ("Apple", pq.Dequeue ());
-      Assert.AreEqual ("Avocato", pq.Dequeue ());
+      Assert.AreEqual ("Avocado", pq.Dequeue ());
    }
 
    // Test Queue that throws exception in an empty queue
