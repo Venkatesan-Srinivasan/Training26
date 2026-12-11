@@ -15,12 +15,14 @@
 // 5. Printing the anagrams with their count.
 // ------------------------------------------------------------------------------------------------
 
-namespace A14._1;
+using System.Reflection;
+
+namespace Anagram;
 
 #region class Program -----------------------------------------------------------------------------
 class Program {
-   static void Main (string[] args) {
-      var anagrams = File.ReadAllLines ("../../../../Data/words.txt")
+   static void Main () {
+      var anagrams = LoadStrings ("words.txt")
          .GroupBy (w => new string ([.. w.ToLower ().OrderBy (c => c)]))
          .Where (g => g.Count () > 1).GroupBy (g => g.Count ()).OrderByDescending (g => g.Key)
          .ToDictionary (g => g.Key, g => g.Select (x => x.ToList ()).ToList ());
@@ -28,5 +30,15 @@ class Program {
          foreach (var g in groups)
             Console.WriteLine ($"{count}.  {string.Join (", ", g)}");
    }
+   #region Implementation -------------------------------------------
+   static string[] LoadStrings (string file) {
+      using var stream = Assembly.GetExecutingAssembly ().
+         GetManifestResourceStream ($"Anagram.Data.{file}") ??
+         throw new FileNotFoundException ($"Embedded resource 'Anagram.Data.{file}' not found.");
+      using var reader = new StreamReader (stream);
+      return reader.ReadToEnd ()
+         .Split ('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+   }
+   #endregion
 }
 #endregion
