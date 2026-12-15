@@ -17,3 +17,4 @@
 *.csproj.user
 **/launchSettings.json
 .vs/
+**/TestResults/
